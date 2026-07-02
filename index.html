@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Hafsa! 🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+
+        /* Page handling: hide by default */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Show the active page */
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            color: #fb6f92;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #fb6f92;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(251, 111, 146, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #ff8fab;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #b5e2fa;
+            color: #4a4a4a;
+            box-shadow: 0 4px 15px rgba(181, 226, 250, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: #90e0ef;
+        }
+
+        .card {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: left;
+            border-left: 5px solid #fb6f92;
+        }
+
+        /* Floating Audio Control Button */
+        .audio-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            padding: 10px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            z-index: 10;
+            display: none; /* Hidden until the music starts playing */
+            transition: transform 0.2s;
+        }
+        
+        .audio-control:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cake-emoji {
+            font-size: 4rem;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .cake-emoji:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="birthday.mp3" loop></audio>
+
+    <button id="mute-btn" class="audio-control" onclick="toggleMute()">🔊</button>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <h1>STOP RIGHT THERE! 🛑</h1>
+            <p>This website contains highly classified, top-secret birthday data. To proceed, we must verify your identity.</p>
+            <p><strong>Are you actually Hafsa?</strong></p>
+            <button class="btn" onclick="startBirthdayExperience()">Yes, I am Hafsa 🙋‍♀️</button>
+            <button class="btn btn-secondary" onclick="alert('Wrong answer! Go away or tell Hafsa to open this! 😉')">No, I am an impostor 🥸</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>Identity Verified! ✅</h1>
+            <p>Welcome, Bestie-plus-Cousin! Before you get your real wish, we must acknowledge your incredible achievements this year:</p>
+            <div class="card">
+                <strong>🏆 Award 1:</strong> The Chief Investigative Officer of all family drama and wedding gossip. 🕵️‍♀️
+            </div>
+            <div class="card">
+                <strong>🏆 Award 2:</strong> The absolute best double-agent (Cousin + Best Friend) anyone could ever ask for. ❤️
+            </div>
+            <div class="card">
+                <strong>🏆 Award 3:</strong> The absolute best cousin-friend anyone could ask for (even if you drive me crazy sometimes). 🤪
+            </div>
+
+            <button class="btn" onclick="nextPage('page3')">Next: Your Birthday Cake 🎂</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h1>Make a Wish! 🕯️</h1>
+            <p>Since inflation is hitting hard, here is a budget-friendly digital cake just for you.</p>
+            
+            <div class="cake-emoji" id="cake" onclick="blowCandle()">🎂</div>
+            
+            <p id="cake-instruction" style="margin-top: 15px; font-weight: bold; color: #fb6f92;">
+                Click the cake to blow out the candles!
+            </p>
+            
+            <button class="btn" id="gallery-next" onclick="nextPage('page4')" style="display: none;">See my real message ❤️</button>
+        </div>
+
+        <div id="page4" class="page">
+            <h1>Happy Birthday, Hafsa! 🥳🎈</h1>
+            <p>Jokes aside, having you as both my cousin and my best friend means I got double the blessing (and double the drama, let's be real!).</p>
+            <p>Thank you for always being there, for sharing the family gossip, and for being the one person who gets my weird sense of humor. I hope this year brings you endless happiness, success, and less reasons to stress!</p>
+            <p style="font-weight: bold; color: #fb6f92; font-size: 1.2rem;">Love you loads! 💕</p>
+        </div>
+
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const muteBtn = document.getElementById('mute-btn');
+
+        // Combined function to play music and move forward on the first click
+        function startBirthdayExperience() {
+            // Modern browsers require a click interaction to allow audio playback
+            music.play().then(() => {
+                muteBtn.style.display = "block"; // Show audio controller once playing
+            }).catch(error => {
+                console.log("Audio playback was prevented by browser security rules initially.", error);
+            });
+
+            nextPage('page2');
+        }
+
+        // Simple function to handle changing "pages"
+        function nextPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Interactive function for the cake page
+        function blowCandle() {
+            const cake = document.getElementById('cake');
+            const instruction = document.getElementById('cake-instruction');
+            const nextBtn = document.getElementById('gallery-next');
+            
+            cake.innerHTML = "🍰✨"; // Change cake emoji to slice/sparkles
+            instruction.innerHTML = "Yay! Wish granted! 💖";
+            nextBtn.style.display = "inline-block"; // Show the final button
+        }
+
+        // Audio controls (Mute / Unmute toggle)
+        function toggleMute() {
+            if (music.muted) {
+                music.muted = false;
+                muteBtn.innerHTML = "🔊";
+            } else {
+                music.muted = true;
+                muteBtn.innerHTML = "🔇";
+            }
+        }
+    </script>
+</body>
+</html>
